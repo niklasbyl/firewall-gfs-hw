@@ -1,1 +1,1 @@
-{"rewrites":[{"source":"/api/:path*","destination":"https://DEIN-SERVER.onrender.com/:path*"}]}
+{"rewrites":[{"source":"/api/:path*","destination":"https://firewall-gfs-hw.onrender.com/:path*"}]}
