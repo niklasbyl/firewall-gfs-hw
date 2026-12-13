@@ -1,1 +1,9 @@
-# firewall-gfs-hw
+# Firewall Academy Online – Einrichtung
+1. ZIP entpacken und Inhalt in ein **privates** GitHub-Repository hochladen (index.html muss im Hauptordner liegen).
+2. Supabase: neues Projekt erstellen, SQL Editor öffnen, database.sql ausführen. Project URL und service_role key aus den Projekteinstellungen kopieren. Schlüssel niemals in GitHub oder HTML eintragen.
+3. Render: New Web Service, GitHub-Repository verbinden, Root Directory `server`, Runtime Node, Build Command `npm install`, Start Command `npm start`. Environment: SUPABASE_URL und SUPABASE_SERVICE_ROLE_KEY setzen. Deploy. Die Render-URL mit /health testen; erwartet {"ok":true}.
+4. In vercel.json DEIN-SERVER.onrender.com durch den tatsächlichen Render-Host ersetzen, committen. Vercel: Repository importieren, Framework Other, Root Hauptordner, kein Build-Befehl, Output Directory . (falls verlangt). Deploy.
+5. Vercel-Link in zwei verschiedenen Browserprofilen öffnen. Zwei Aliase mit je einem Passwort (mindestens 8 Zeichen) registrieren. Beide müssen mehr als 50 Tokens durch Quizfragen sammeln. Rangliste öffnen und Duell anfragen. Der andere Browser muss die Anfrage bestätigen. Im Shooter auf die Spielfläche klicken, WASD, Maus, R, 1/2/3. Quizduell: 10 Fragen, 20 Sekunden pro Frage.
+
+## Grenzen
+Prototyp mit HTTP-Polling statt WebSockets; Latenz kann hoch sein. Nur eine Render-Instanz verwenden. Accounts und Fortschritt werden in Supabase gespeichert, laufende Duelle nur im RAM. Serverneustart beendet Duelle. Keine echten Einsätze: Sieger erhält 25 zusätzliche virtuelle Tokens. Arcade-Bonus ist online deaktiviert. Boss ist ein fiktiver Roboter, stationär, 600 HP, 3 % Chance; keine Spezialanimationen. Kein vollständiger Anti-Cheat, keine Passwortwiederherstellung, keine Moderation. Nur für kleine private Schulgruppe. Keine Klarnamen. Bei kostenlosem Render kann der Server einschlafen. Lokaler Test ohne Supabase: im server-Ordner npm start; Daten gehen bei Neustart verloren. Für lokale Frontend-Tests muss /api an localhost:3000 weitergeleitet werden. Keine Live-Hosting- oder Browserprüfung erfolgt.
