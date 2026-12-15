@@ -429,7 +429,7 @@ if(a==='ackResult'){killcams.delete(id);delete results[id];return {ok:true}}if(a
  await backup(restore)
  if(restore)return
  const spieler = Object.values(users).find(
-  u => u.name.toLowerCase() === 'Niklas'
+  u => u.name.toLowerCase() === 'niklas'
 );
 
 if (spieler && !spieler.bonus10000) {
