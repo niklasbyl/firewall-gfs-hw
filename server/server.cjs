@@ -428,5 +428,14 @@ if(a==='ackResult'){killcams.delete(id);delete results[id];return {ok:true}}if(a
  const restore=process.argv[2]==='--restore-v24'
  await backup(restore)
  if(restore)return
+ const spieler = Object.values(users).find(
+  u => u.name.toLowerCase() === 'Niklas'
+);
+
+if (spieler && !spieler.bonus10000) {
+  spieler.tokens += 10000;
+  spieler.bonus10000 = true;
+  await persist();
+}
 }
 serial=Date.now();setInterval(tick,50);http.createServer(async(req,res)=>{res.setHeader('Content-Type','application/json');if(req.url==='/health'){res.end('{"ok":true}');return}if(req.method!=='POST'){res.statusCode=405;res.end('{}');return}try{let body='';for await(let c of req){body+=c;if(body.length>8192)fail('Anfrage zu groß')}let d=JSON.parse(body||'{}'),a=req.url.split('/').pop(),t=(req.headers.authorization||'').replace(/^Bearer /,'');let job=queue.then(()=>action(a,d,t)).then(x=>JSON.stringify(x));queue=job.catch(()=>{});res.end(await job)}catch(e){res.statusCode=e.message==='Bitte anmelden'?401:400;res.end(JSON.stringify({error:e.message}))}}).listen(process.env.PORT||3000)})().catch(e=>{console.error(e);process.exit(1)});
